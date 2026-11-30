@@ -7,3 +7,6 @@ export class ErrorCarrito extends Error {
     this.campo = campo;
   }
 }
+
+/** Representa el valor recibido en los mensajes: los textos van entre comillas. */
+export const mostrar = (valor) => (typeof valor === 'string' ? JSON.stringify(valor) : String(valor));
