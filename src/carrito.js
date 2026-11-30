@@ -1,5 +1,5 @@
-import { esCantidadValida } from './validaciones.js';
-import { aCentavos, aImporte } from './dinero.js';
+import { esCantidadValida, esDescuentoValido } from './validaciones.js';
+import { aCentavos, aImporte, descontar } from './dinero.js';
 
 export class Carrito {
   // Campo privado: el estado solo cambia a través de la API pública (encapsulación).
@@ -29,15 +29,14 @@ export class Carrito {
   }
 
   aplicarDescuento(porcentaje) {
-    if (typeof porcentaje !== 'number' || porcentaje < 0 || porcentaje > 100) {
+    if (!esDescuentoValido(porcentaje)) {
       throw new Error('El descuento debe estar entre 0 y 100');
     }
     this.#descuento = porcentaje;
   }
 
   total() {
-    const centavos = Math.round((this.#subtotalCentavos() * (100 - this.#descuento)) / 100);
-    return aImporte(Math.max(0, centavos));
+    return aImporte(descontar(this.#subtotalCentavos(), this.#descuento));
   }
 
   obtenerItems() {

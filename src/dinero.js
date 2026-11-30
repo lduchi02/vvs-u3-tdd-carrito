@@ -7,3 +7,7 @@
 export const aCentavos = (importe) => Math.round(importe * 100);
 
 export const aImporte = (centavos) => centavos / 100;
+
+/** Aplica un descuento porcentual a un importe en centavos; nunca devuelve negativos. */
+export const descontar = (centavos, porcentaje) =>
+  Math.max(0, Math.round((centavos * (100 - porcentaje)) / 100));
