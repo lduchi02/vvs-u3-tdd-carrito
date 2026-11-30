@@ -232,3 +232,35 @@ describe('RF-05 · Rechazo de datos inválidos con errores claros', () => {
     expect(error.message).toBe('El descuento debe ser un número entre 0 y 100 (recibido: 120)');
   });
 });
+
+describe('Fase C · Casos negativos ampliados (derivados del análisis de mutantes)', () => {
+  test.each(['10', NaN, Infinity, -Infinity, null])('CP-29 · precio no numérico o no finito (%s) → PRECIO_INVALIDO', (precio) => {
+    esperarError(() => carrito.agregarProducto({ ...teclado, precio }), 'PRECIO_INVALIDO');
+    expect(carrito.obtenerItems()).toEqual([]);
+  });
+
+  test.each(['10', NaN, Infinity, undefined])('CP-31 · descuento no numérico (%s) → DESCUENTO_INVALIDO', (porcentaje) => {
+    carrito.agregarProducto(teclado);
+    esperarError(() => carrito.aplicarDescuento(porcentaje), 'DESCUENTO_INVALIDO');
+    expect(carrito.total()).toBe(51);
+  });
+
+  test('CP-32b · id numérico (123) → ID_INVALIDO, no un TypeError genérico', () => {
+    esperarError(() => carrito.agregarProducto({ ...teclado, id: 123 }), 'ID_INVALIDO');
+  });
+
+  test('CP-33b · nombre null → NOMBRE_INVALIDO', () => {
+    esperarError(() => carrito.agregarProducto({ ...teclado, nombre: null }), 'NOMBRE_INVALIDO');
+  });
+
+  test.each(['2', null, Infinity])('CP-30b · cantidad inválida (%s) también al actualizar → CANTIDAD_INVALIDA', (cantidad) => {
+    carrito.agregarProducto(teclado);
+    esperarError(() => carrito.actualizarCantidad('P1', cantidad), 'CANTIDAD_INVALIDA');
+  });
+
+  test('CP-27b · eliminar dos veces el mismo producto falla la segunda vez', () => {
+    carrito.agregarProducto(teclado);
+    carrito.eliminarProducto('P1');
+    esperarError(() => carrito.eliminarProducto('P1'), 'PRODUCTO_NO_ENCONTRADO');
+  });
+});

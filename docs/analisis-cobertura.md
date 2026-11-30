@@ -49,3 +49,11 @@ Se priorizaron los supervivientes por riesgo (datos que llegan de formularios o 
 | CP-38..CP-41 | pruebas unitarias de `dinero.js` y `validaciones.js` (cantidades `'2'`, `null`, `Infinity`; mensajes de `exigir`) | refuerzo |
 
 Resultado final esperado y verificado en `evidencias/cobertura-final.txt` y `evidencias/mutantes-final.txt`.
+
+## 4. Resultado tras ampliar los casos negativos
+
+Evidencias: `evidencias/cobertura-final.txt`, `evidencias/mutantes-final.txt`.
+
+- Cobertura v8: sigue en **100 %** en las cuatro métricas (no podía subir: ya estaba al máximo). La mejora no se ve en la cobertura sino en la **puntuación de mutación: de 3/8 (38 %) a 7/8 (88 %)**.
+- **M2 sigue vivo y es un mutante equivalente**: `Number.isFinite` no aplica coerción (`Number.isFinite('10') === false`), por lo que `typeof precio === 'number'` es redundante. Ninguna prueba puede matarlo porque el comportamiento observable es idéntico.
+- Decisión: en lugar de escribir una prueba imposible, se **refactoriza `esPrecioValido`** eliminando la condición redundante (todas las pruebas en verde antes y después; `evidencias/refactor-fase-c.txt`). El mutante M2 se sustituye por uno no equivalente (`precio >= 0` → `precio > 0`), que CP-05 mata.
