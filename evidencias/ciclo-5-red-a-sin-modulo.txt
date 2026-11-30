@@ -1,0 +1,39 @@
+=== Evidencia: Ciclo 5 (RF-05) · RED (módulo errores inexistente) ===
+Fecha:   2026-11-29 20:32:23 -05
+Base:    9c445e6 (refactor: ciclo 4 — auxiliares privados #buscar() y #exigirCantidad() eliminan duplicación, sin cambiar comportamiento (29/29))
+Cambios:  M tests/carrito.test.js 
+Node.js: v24.22.1 | npm: 11.21.1 | Vitest: vitest/5.1.2
+Comando: npm run test
+=========================================
+
+> vvs-u3-tdd-carrito@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /workspace/vvs-u3/vvs-u3-tdd-carrito
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js [ tests/carrito.test.js ]
+Error: Cannot find module '../src/errores.js' imported from /workspace/vvs-u3/vvs-u3-tdd-carrito/tests/carrito.test.js
+ ❯ tests/carrito.test.js:3:1
+      1| import { describe, test, expect, beforeEach } from 'vitest';
+      2| import { Carrito } from '../src/carrito.js';
+      3| import { ErrorCarrito } from '../src/errores.js';
+       | ^
+      4|
+      5| /**
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  20:32:24
+   Duration  166ms (worker 96%, environment 4%)
+
+
+Código de salida: 1

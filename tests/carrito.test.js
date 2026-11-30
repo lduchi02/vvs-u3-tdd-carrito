@@ -1,5 +1,24 @@
 import { describe, test, expect, beforeEach } from 'vitest';
 import { Carrito } from '../src/carrito.js';
+import { ErrorCarrito } from '../src/errores.js';
+
+/**
+ * Verifica que `fn` lance un ErrorCarrito con el código esperado.
+ * Introducido en el ciclo 5: en los ciclos 3 y 4 las aserciones con regex
+ * (/descuento/i, /cantidad/i) pasaron en RED por un motivo equivocado
+ * ("aplicarDescuento is not a function" contiene "descuento").
+ */
+function esperarError(fn, codigo) {
+  let error;
+  try {
+    fn();
+  } catch (e) {
+    error = e;
+  }
+  expect(error, `se esperaba ErrorCarrito ${codigo}`).toBeInstanceOf(ErrorCarrito);
+  expect(error.codigo).toBe(codigo);
+  return error;
+}
 
 const teclado = { id: 'P1', nombre: 'Teclado', precio: 25.5, cantidad: 2 };
 const mouse = { id: 'P2', nombre: 'Mouse', precio: 10, cantidad: 1 };
@@ -42,7 +61,7 @@ describe('RF-01 · Agregar productos', () => {
     ['CP-07', -1],
     ['CP-08', 1.5],
   ])('%s · rechaza cantidad no positiva o no entera (%s)', (_id, cantidad) => {
-    expect(() => carrito.agregarProducto({ ...teclado, cantidad })).toThrow(/cantidad/i);
+    esperarError(() => carrito.agregarProducto({ ...teclado, cantidad }), 'CANTIDAD_INVALIDA');
   });
 
   test('CP-09 · obtenerItems devuelve una copia: modificarla no altera el carrito', () => {
@@ -118,7 +137,7 @@ describe('RF-03 · Descuento de 0 a 100 % sin totales negativos', () => {
     ['CP-19', -1],
     ['CP-20', 100.01],
   ])('%s · rechaza descuento fuera de [0, 100] (%s)', (_id, porcentaje) => {
-    expect(() => carrito.aplicarDescuento(porcentaje)).toThrow(/descuento/i);
+    esperarError(() => carrito.aplicarDescuento(porcentaje), 'DESCUENTO_INVALIDO');
     expect(carrito.total()).toBe(61);
   });
 });
@@ -154,16 +173,62 @@ describe('RF-04 · Actualizar cantidades y eliminar productos', () => {
   });
 
   test('CP-25 · actualizar un id inexistente lanza "no encontrado"', () => {
-    expect(() => carrito.actualizarCantidad('NOPE', 2)).toThrow(/no encontrado/i);
+    esperarError(() => carrito.actualizarCantidad('NOPE', 2), 'PRODUCTO_NO_ENCONTRADO');
   });
 
   test.each([0, -3, 2.5])('CP-26 · actualizar a cantidad inválida (%s) se rechaza y no cambia nada', (cantidad) => {
-    expect(() => carrito.actualizarCantidad('P1', cantidad)).toThrow(/cantidad/i);
+    esperarError(() => carrito.actualizarCantidad('P1', cantidad), 'CANTIDAD_INVALIDA');
     expect(carrito.obtenerItems()[0].cantidad).toBe(2);
   });
 
   test('CP-27 · eliminar un id inexistente lanza "no encontrado"', () => {
-    expect(() => carrito.eliminarProducto('NOPE')).toThrow(/no encontrado/i);
+    esperarError(() => carrito.eliminarProducto('NOPE'), 'PRODUCTO_NO_ENCONTRADO');
     expect(carrito.obtenerItems()).toHaveLength(2);
+  });
+});
+
+describe('RF-05 · Rechazo de datos inválidos con errores claros', () => {
+  test('CP-28 · precio negativo (-0.01) → PRECIO_INVALIDO con mensaje que muestra el valor', () => {
+    const error = esperarError(
+      () => carrito.agregarProducto({ ...teclado, precio: -0.01 }),
+      'PRECIO_INVALIDO',
+    );
+    expect(error.message).toContain('-0.01');
+    expect(error.message).toMatch(/mayor o igual a 0/);
+  });
+
+  test('CP-30 · cantidad como texto ("2") → CANTIDAD_INVALIDA', () => {
+    esperarError(() => carrito.agregarProducto({ ...teclado, cantidad: '2' }), 'CANTIDAD_INVALIDA');
+  });
+
+  test.each(['', '   '])('CP-32 · id vacío (%j) → ID_INVALIDO', (id) => {
+    esperarError(() => carrito.agregarProducto({ ...teclado, id }), 'ID_INVALIDO');
+  });
+
+  test.each(['', '   '])('CP-33 · nombre vacío (%j) → NOMBRE_INVALIDO', (nombre) => {
+    esperarError(() => carrito.agregarProducto({ ...teclado, nombre }), 'NOMBRE_INVALIDO');
+  });
+
+  test('CP-34 · mismo id con distinto precio → PRODUCTO_CONFLICTO', () => {
+    carrito.agregarProducto(teclado);
+    esperarError(() => carrito.agregarProducto({ ...teclado, precio: 30 }), 'PRODUCTO_CONFLICTO');
+  });
+
+  test('CP-35 · una operación rechazada no modifica el estado (atomicidad)', () => {
+    carrito.agregarProducto(teclado);
+    carrito.aplicarDescuento(10);
+    const antes = { items: carrito.obtenerItems(), total: carrito.total() };
+    esperarError(() => carrito.agregarProducto({ ...teclado, cantidad: -1 }), 'CANTIDAD_INVALIDA');
+    esperarError(() => carrito.aplicarDescuento(150), 'DESCUENTO_INVALIDO');
+    esperarError(() => carrito.actualizarCantidad('P1', 0), 'CANTIDAD_INVALIDA');
+    expect({ items: carrito.obtenerItems(), total: carrito.total() }).toEqual(antes);
+  });
+
+  test('CP-36 · el error expone name, codigo, campo y un mensaje legible', () => {
+    const error = esperarError(() => carrito.aplicarDescuento(120), 'DESCUENTO_INVALIDO');
+    expect(error).toBeInstanceOf(Error);
+    expect(error.name).toBe('ErrorCarrito');
+    expect(error.campo).toBe('descuento');
+    expect(error.message).toBe('El descuento debe ser un número entre 0 y 100 (recibido: 120)');
   });
 });
