@@ -83,3 +83,42 @@ describe('RF-02 · Subtotal y total', () => {
     expect(carrito.total()).toBe(carrito.subtotal());
   });
 });
+
+describe('RF-03 · Descuento de 0 a 100 % sin totales negativos', () => {
+  beforeEach(() => {
+    carrito.agregarProducto(teclado); // 51
+    carrito.agregarProducto(mouse); // 10 → subtotal 61
+  });
+
+  test('CP-15 · descuento 10 % sobre 61 → total 54.9', () => {
+    carrito.aplicarDescuento(10);
+    expect(carrito.total()).toBe(54.9);
+    expect(carrito.subtotal()).toBe(61); // el subtotal no cambia
+  });
+
+  test('CP-16 · descuento 0 % (borde inferior) → total = subtotal', () => {
+    carrito.aplicarDescuento(0);
+    expect(carrito.total()).toBe(61);
+  });
+
+  test('CP-17 · descuento 100 % (borde superior) → total 0, nunca negativo', () => {
+    carrito.aplicarDescuento(100);
+    expect(carrito.total()).toBe(0);
+    expect(Object.is(carrito.total(), -0)).toBe(false);
+  });
+
+  test('CP-18 · 99.99 con 33.33 % → 66.66 (redondeo a centavos)', () => {
+    const otro = new Carrito();
+    otro.agregarProducto({ id: 'X', nombre: 'Monitor', precio: 99.99, cantidad: 1 });
+    otro.aplicarDescuento(33.33);
+    expect(otro.total()).toBe(66.66);
+  });
+
+  test.each([
+    ['CP-19', -1],
+    ['CP-20', 100.01],
+  ])('%s · rechaza descuento fuera de [0, 100] (%s)', (_id, porcentaje) => {
+    expect(() => carrito.aplicarDescuento(porcentaje)).toThrow(/descuento/i);
+    expect(carrito.total()).toBe(61);
+  });
+});

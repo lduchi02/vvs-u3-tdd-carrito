@@ -1,0 +1,97 @@
+=== Evidencia: Ciclo 3 (RF-03) · RED ===
+Fecha:   2026-11-29 20:30:54 -05
+Base:    0d41a75 (refactor: ciclo 2 — aritmética en centavos enteros (src/dinero.js) en lugar de redondear al final, sin cambiar comportamiento (14/14))
+Cambios:  M tests/carrito.test.js 
+Node.js: v24.22.1 | npm: 11.21.1 | Vitest: vitest/5.1.2
+Comando: npm run test
+=========================================
+
+> vvs-u3-tdd-carrito@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /workspace/vvs-u3/vvs-u3-tdd-carrito
+
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-01 · agrega un producto con id, nombre, precio y cantidad 2ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-02 · mantiene varios productos en orden de inserción 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-03 · agregar el mismo id acumula la cantidad en una sola línea 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-04 · acepta la cantidad mínima 1 (borde) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-05 · acepta precio 0 (borde: producto promocional) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-06 · rechaza cantidad no positiva o no entera (0) 1ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-07 · rechaza cantidad no positiva o no entera (-1) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-08 · rechaza cantidad no positiva o no entera (1.5) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-09 · obtenerItems devuelve una copia: modificarla no altera el carrito 0ms
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-10 · subtotal = Σ precio × cantidad (2 × 25.5 + 1 × 10 = 61) 0ms
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-11 · carrito vacío: subtotal 0 y total 0 (borde) 0ms
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-12 · 3 × 0.1 = 0.3 exacto, sin error de coma flotante (borde) 0ms
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-13 · 3 × 19.99 + 7 × 0.07 = 60.46 (acumulación de decimales) 0ms
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-14 · sin descuento, total = subtotal 0ms
+ × tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-15 · descuento 10 % sobre 61 → total 54.9 3ms
+   → carrito.aplicarDescuento is not a function
+ × tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-16 · descuento 0 % (borde inferior) → total = subtotal 0ms
+   → carrito.aplicarDescuento is not a function
+ × tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-17 · descuento 100 % (borde superior) → total 0, nunca negativo 0ms
+   → carrito.aplicarDescuento is not a function
+ × tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-18 · 99.99 con 33.33 % → 66.66 (redondeo a centavos) 0ms
+   → otro.aplicarDescuento is not a function
+ ✓ tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-19 · rechaza descuento fuera de [0, 100] (-1) 0ms
+ ✓ tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-20 · rechaza descuento fuera de [0, 100] (100.01) 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-15 · descuento 10 % sobre 61 → total 54.9
+TypeError: carrito.aplicarDescuento is not a function
+ ❯ tests/carrito.test.js:94:13
+     92|
+     93|   test('CP-15 · descuento 10 % sobre 61 → total 54.9', () => {
+     94|     carrito.aplicarDescuento(10);
+       |             ^
+     95|     expect(carrito.total()).toBe(54.9);
+     96|     expect(carrito.subtotal()).toBe(61); // el subtotal no cambia
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-16 · descuento 0 % (borde inferior) → total = subtotal
+TypeError: carrito.aplicarDescuento is not a function
+ ❯ tests/carrito.test.js:100:13
+     98|
+     99|   test('CP-16 · descuento 0 % (borde inferior) → total = subtotal', ()…
+    100|     carrito.aplicarDescuento(0);
+       |             ^
+    101|     expect(carrito.total()).toBe(61);
+    102|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-17 · descuento 100 % (borde superior) → total 0, nunca negativo
+TypeError: carrito.aplicarDescuento is not a function
+ ❯ tests/carrito.test.js:105:13
+    103|
+    104|   test('CP-17 · descuento 100 % (borde superior) → total 0, nunca nega…
+    105|     carrito.aplicarDescuento(100);
+       |             ^
+    106|     expect(carrito.total()).toBe(0);
+    107|     expect(Object.is(carrito.total(), -0)).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-18 · 99.99 con 33.33 % → 66.66 (redondeo a centavos)
+TypeError: otro.aplicarDescuento is not a function
+ ❯ tests/carrito.test.js:113:10
+    111|     const otro = new Carrito();
+    112|     otro.agregarProducto({ id: 'X', nombre: 'Monitor', precio: 99.99, …
+    113|     otro.aplicarDescuento(33.33);
+       |          ^
+    114|     expect(otro.total()).toBe(66.66);
+    115|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 16 passed (20)
+   Start at  20:30:55
+   Duration  170ms (transform 52%, import 23%, tests 19%, worker 6%)
+
+
+Código de salida: 1
