@@ -1,0 +1,104 @@
+=== Evidencia: Ciclo 2 (RF-02) · RED ===
+Fecha:   2026-11-29 20:30:23 -05
+Base:    9ada569 (refactor: ciclo 1 — Map privado (#items) y validación extraída a src/validaciones.js, sin cambiar comportamiento (9/9))
+Cambios:  M tests/carrito.test.js 
+Node.js: v24.22.1 | npm: 11.21.1 | Vitest: vitest/5.1.2
+Comando: npm run test
+=========================================
+
+> vvs-u3-tdd-carrito@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /workspace/vvs-u3/vvs-u3-tdd-carrito
+
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-01 · agrega un producto con id, nombre, precio y cantidad 2ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-02 · mantiene varios productos en orden de inserción 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-03 · agregar el mismo id acumula la cantidad en una sola línea 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-04 · acepta la cantidad mínima 1 (borde) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-05 · acepta precio 0 (borde: producto promocional) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-06 · rechaza cantidad no positiva o no entera (0) 1ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-07 · rechaza cantidad no positiva o no entera (-1) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-08 · rechaza cantidad no positiva o no entera (1.5) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-09 · obtenerItems devuelve una copia: modificarla no altera el carrito 0ms
+ × tests/carrito.test.js > RF-02 · Subtotal y total > CP-10 · subtotal = Σ precio × cantidad (2 × 25.5 + 1 × 10 = 61) 3ms
+   → carrito.subtotal is not a function
+ × tests/carrito.test.js > RF-02 · Subtotal y total > CP-11 · carrito vacío: subtotal 0 y total 0 (borde) 0ms
+   → carrito.subtotal is not a function
+ × tests/carrito.test.js > RF-02 · Subtotal y total > CP-12 · 3 × 0.1 = 0.3 exacto, sin error de coma flotante (borde) 0ms
+   → carrito.subtotal is not a function
+ × tests/carrito.test.js > RF-02 · Subtotal y total > CP-13 · 3 × 19.99 + 7 × 0.07 = 60.46 (acumulación de decimales) 0ms
+   → carrito.subtotal is not a function
+ × tests/carrito.test.js > RF-02 · Subtotal y total > CP-14 · sin descuento, total = subtotal 0ms
+   → carrito.total is not a function
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js > RF-02 · Subtotal y total > CP-10 · subtotal = Σ precio × cantidad (2 × 25.5 + 1 × 10 = 61)
+TypeError: carrito.subtotal is not a function
+ ❯ tests/carrito.test.js:61:20
+     59|     carrito.agregarProducto(teclado);
+     60|     carrito.agregarProducto(mouse);
+     61|     expect(carrito.subtotal()).toBe(61);
+       |                    ^
+     62|   });
+     63|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/carrito.test.js > RF-02 · Subtotal y total > CP-11 · carrito vacío: subtotal 0 y total 0 (borde)
+TypeError: carrito.subtotal is not a function
+ ❯ tests/carrito.test.js:65:20
+     63|
+     64|   test('CP-11 · carrito vacío: subtotal 0 y total 0 (borde)', () => {
+     65|     expect(carrito.subtotal()).toBe(0);
+       |                    ^
+     66|     expect(carrito.total()).toBe(0);
+     67|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/carrito.test.js > RF-02 · Subtotal y total > CP-12 · 3 × 0.1 = 0.3 exacto, sin error de coma flotante (borde)
+TypeError: carrito.subtotal is not a function
+ ❯ tests/carrito.test.js:71:20
+     69|   test('CP-12 · 3 × 0.1 = 0.3 exacto, sin error de coma flotante (bord…
+     70|     carrito.agregarProducto({ id: 'C', nombre: 'Caramelo', precio: 0.1…
+     71|     expect(carrito.subtotal()).toBe(0.3);
+       |                    ^
+     72|   });
+     73|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/carrito.test.js > RF-02 · Subtotal y total > CP-13 · 3 × 19.99 + 7 × 0.07 = 60.46 (acumulación de decimales)
+TypeError: carrito.subtotal is not a function
+ ❯ tests/carrito.test.js:77:20
+     75|     carrito.agregarProducto({ id: 'L', nombre: 'Libro', precio: 19.99,…
+     76|     carrito.agregarProducto({ id: 'S', nombre: 'Sticker', precio: 0.07…
+     77|     expect(carrito.subtotal()).toBe(60.46);
+       |                    ^
+     78|   });
+     79|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/carrito.test.js > RF-02 · Subtotal y total > CP-14 · sin descuento, total = subtotal
+TypeError: carrito.total is not a function
+ ❯ tests/carrito.test.js:83:20
+     81|     carrito.agregarProducto(teclado);
+     82|     carrito.agregarProducto(mouse);
+     83|     expect(carrito.total()).toBe(carrito.subtotal());
+       |                    ^
+     84|   });
+     85| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 9 passed (14)
+   Start at  20:30:24
+   Duration  173ms (transform 50%, import 23%, tests 21%, worker 6%)
+
+
+Código de salida: 1

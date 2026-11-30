@@ -53,3 +53,33 @@ describe('RF-01 · Agregar productos', () => {
     expect(carrito.obtenerItems()).toEqual([teclado]);
   });
 });
+
+describe('RF-02 · Subtotal y total', () => {
+  test('CP-10 · subtotal = Σ precio × cantidad (2 × 25.5 + 1 × 10 = 61)', () => {
+    carrito.agregarProducto(teclado);
+    carrito.agregarProducto(mouse);
+    expect(carrito.subtotal()).toBe(61);
+  });
+
+  test('CP-11 · carrito vacío: subtotal 0 y total 0 (borde)', () => {
+    expect(carrito.subtotal()).toBe(0);
+    expect(carrito.total()).toBe(0);
+  });
+
+  test('CP-12 · 3 × 0.1 = 0.3 exacto, sin error de coma flotante (borde)', () => {
+    carrito.agregarProducto({ id: 'C', nombre: 'Caramelo', precio: 0.1, cantidad: 3 });
+    expect(carrito.subtotal()).toBe(0.3);
+  });
+
+  test('CP-13 · 3 × 19.99 + 7 × 0.07 = 60.46 (acumulación de decimales)', () => {
+    carrito.agregarProducto({ id: 'L', nombre: 'Libro', precio: 19.99, cantidad: 3 });
+    carrito.agregarProducto({ id: 'S', nombre: 'Sticker', precio: 0.07, cantidad: 7 });
+    expect(carrito.subtotal()).toBe(60.46);
+  });
+
+  test('CP-14 · sin descuento, total = subtotal', () => {
+    carrito.agregarProducto(teclado);
+    carrito.agregarProducto(mouse);
+    expect(carrito.total()).toBe(carrito.subtotal());
+  });
+});
