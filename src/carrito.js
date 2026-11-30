@@ -8,9 +8,7 @@ export class Carrito {
   #descuento = 0;
 
   agregarProducto(producto) {
-    if (!esCantidadValida(producto.cantidad)) {
-      throw new Error('La cantidad debe ser un entero mayor que 0');
-    }
+    this.#exigirCantidad(producto.cantidad);
     const existente = this.#items.get(producto.id);
     const cantidad = (existente?.cantidad ?? 0) + producto.cantidad;
     this.#items.set(producto.id, { ...producto, cantidad });
@@ -40,21 +38,27 @@ export class Carrito {
   }
 
   actualizarCantidad(id, cantidad) {
-    const item = this.#items.get(id);
-    if (!item) {
-      throw new Error(`Producto no encontrado: ${id}`);
-    }
-    if (!esCantidadValida(cantidad)) {
-      throw new Error('La cantidad debe ser un entero mayor que 0');
-    }
+    const item = this.#buscar(id);
+    this.#exigirCantidad(cantidad);
     item.cantidad = cantidad;
   }
 
   eliminarProducto(id) {
-    if (!this.#items.has(id)) {
-      throw new Error(`Producto no encontrado: ${id}`);
-    }
+    this.#buscar(id);
     this.#items.delete(id);
+  }
+
+  // --- auxiliares privados (eliminan duplicación detectada en GREEN) ---
+  #buscar(id) {
+    const item = this.#items.get(id);
+    if (!item) throw new Error(`Producto no encontrado: ${id}`);
+    return item;
+  }
+
+  #exigirCantidad(cantidad) {
+    if (!esCantidadValida(cantidad)) {
+      throw new Error('La cantidad debe ser un entero mayor que 0');
+    }
   }
 
   obtenerItems() {
