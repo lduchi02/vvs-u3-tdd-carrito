@@ -1,0 +1,146 @@
+=== Evidencia: Ciclo 4 (RF-04) · RED ===
+Fecha:   2026-11-29 20:31:35 -05
+Base:    4f40af1 (refactor: ciclo 3 — regla de descuento a validaciones.js y cálculo a dinero.descontar(), sin cambiar comportamiento (20/20))
+Cambios:  M tests/carrito.test.js 
+Node.js: v24.22.1 | npm: 11.21.1 | Vitest: vitest/5.1.2
+Comando: npm run test
+=========================================
+
+> vvs-u3-tdd-carrito@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /workspace/vvs-u3/vvs-u3-tdd-carrito
+
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-01 · agrega un producto con id, nombre, precio y cantidad 2ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-02 · mantiene varios productos en orden de inserción 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-03 · agregar el mismo id acumula la cantidad en una sola línea 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-04 · acepta la cantidad mínima 1 (borde) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-05 · acepta precio 0 (borde: producto promocional) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-06 · rechaza cantidad no positiva o no entera (0) 1ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-07 · rechaza cantidad no positiva o no entera (-1) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-08 · rechaza cantidad no positiva o no entera (1.5) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-09 · obtenerItems devuelve una copia: modificarla no altera el carrito 0ms
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-10 · subtotal = Σ precio × cantidad (2 × 25.5 + 1 × 10 = 61) 0ms
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-11 · carrito vacío: subtotal 0 y total 0 (borde) 0ms
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-12 · 3 × 0.1 = 0.3 exacto, sin error de coma flotante (borde) 0ms
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-13 · 3 × 19.99 + 7 × 0.07 = 60.46 (acumulación de decimales) 0ms
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-14 · sin descuento, total = subtotal 0ms
+ ✓ tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-15 · descuento 10 % sobre 61 → total 54.9 0ms
+ ✓ tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-16 · descuento 0 % (borde inferior) → total = subtotal 0ms
+ ✓ tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-17 · descuento 100 % (borde superior) → total 0, nunca negativo 0ms
+ ✓ tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-18 · 99.99 con 33.33 % → 66.66 (redondeo a centavos) 0ms
+ ✓ tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-19 · rechaza descuento fuera de [0, 100] (-1) 0ms
+ ✓ tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-20 · rechaza descuento fuera de [0, 100] (100.01) 0ms
+ × tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-21 · actualizar la cantidad reemplaza el valor y recalcula el subtotal 5ms
+   → carrito.actualizarCantidad is not a function
+ × tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-22 · actualizar a la cantidad mínima 1 (borde) 0ms
+   → carrito.actualizarCantidad is not a function
+ × tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-23 · eliminar un producto lo quita y recalcula el subtotal 0ms
+   → carrito.eliminarProducto is not a function
+ × tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-24 · eliminar el único producto deja el carrito vacío (borde) 0ms
+   → carrito.eliminarProducto is not a function
+ × tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-25 · actualizar un id inexistente lanza "no encontrado" 3ms
+   → expected [Function] to throw error matching /no encontrado/i but got 'carrito.actualizarCantidad is not a f…'
+ ✓ tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-26 · actualizar a cantidad inválida (0) se rechaza y no cambia nada 0ms
+ ✓ tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-26 · actualizar a cantidad inválida (-3) se rechaza y no cambia nada 0ms
+ ✓ tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-26 · actualizar a cantidad inválida (2.5) se rechaza y no cambia nada 0ms
+ × tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-27 · eliminar un id inexistente lanza "no encontrado" 1ms
+   → expected [Function] to throw error matching /no encontrado/i but got 'carrito.eliminarProducto is not a fun…'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-21 · actualizar la cantidad reemplaza el valor y recalcula el subtotal
+TypeError: carrito.actualizarCantidad is not a function
+ ❯ tests/carrito.test.js:133:13
+    131|
+    132|   test('CP-21 · actualizar la cantidad reemplaza el valor y recalcula …
+    133|     carrito.actualizarCantidad('P1', 5);
+       |             ^
+    134|     expect(carrito.obtenerItems()[0].cantidad).toBe(5);
+    135|     expect(carrito.subtotal()).toBe(137.5);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-22 · actualizar a la cantidad mínima 1 (borde)
+TypeError: carrito.actualizarCantidad is not a function
+ ❯ tests/carrito.test.js:139:13
+    137|
+    138|   test('CP-22 · actualizar a la cantidad mínima 1 (borde)', () => {
+    139|     carrito.actualizarCantidad('P1', 1);
+       |             ^
+    140|     expect(carrito.subtotal()).toBe(35.5);
+    141|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-23 · eliminar un producto lo quita y recalcula el subtotal
+TypeError: carrito.eliminarProducto is not a function
+ ❯ tests/carrito.test.js:144:13
+    142|
+    143|   test('CP-23 · eliminar un producto lo quita y recalcula el subtotal'…
+    144|     carrito.eliminarProducto('P1');
+       |             ^
+    145|     expect(carrito.obtenerItems().map((i) => i.id)).toEqual(['P2']);
+    146|     expect(carrito.subtotal()).toBe(10);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-24 · eliminar el único producto deja el carrito vacío (borde)
+TypeError: carrito.eliminarProducto is not a function
+ ❯ tests/carrito.test.js:150:13
+    148|
+    149|   test('CP-24 · eliminar el único producto deja el carrito vacío (bord…
+    150|     carrito.eliminarProducto('P1');
+       |             ^
+    151|     carrito.eliminarProducto('P2');
+    152|     expect(carrito.obtenerItems()).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-25 · actualizar un id inexistente lanza "no encontrado"
+AssertionError: expected [Function] to throw error matching /no encontrado/i but got 'carrito.actualizarCantidad is not a f…'
+
+- Expected:
+/no encontrado/i
+
++ Received:
+"carrito.actualizarCantidad is not a function"
+
+ ❯ tests/carrito.test.js:157:57
+    155|
+    156|   test('CP-25 · actualizar un id inexistente lanza "no encontrado"', (…
+    157|     expect(() => carrito.actualizarCantidad('NOPE', 2)).toThrow(/no en…
+       |                                                         ^
+    158|   });
+    159|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-27 · eliminar un id inexistente lanza "no encontrado"
+AssertionError: expected [Function] to throw error matching /no encontrado/i but got 'carrito.eliminarProducto is not a fun…'
+
+- Expected:
+/no encontrado/i
+
++ Received:
+"carrito.eliminarProducto is not a function"
+
+ ❯ tests/carrito.test.js:166:52
+    164|
+    165|   test('CP-27 · eliminar un id inexistente lanza "no encontrado"', () …
+    166|     expect(() => carrito.eliminarProducto('NOPE')).toThrow(/no encontr…
+       |                                                    ^
+    167|     expect(carrito.obtenerItems()).toHaveLength(2);
+    168|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 23 passed (29)
+   Start at  20:31:36
+   Duration  206ms (transform 41%, tests 30%, import 24%, worker 5%)
+
+
+Código de salida: 1

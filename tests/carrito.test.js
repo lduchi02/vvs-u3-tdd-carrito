@@ -122,3 +122,48 @@ describe('RF-03 · Descuento de 0 a 100 % sin totales negativos', () => {
     expect(carrito.total()).toBe(61);
   });
 });
+
+describe('RF-04 · Actualizar cantidades y eliminar productos', () => {
+  beforeEach(() => {
+    carrito.agregarProducto(teclado); // 2 × 25.5
+    carrito.agregarProducto(mouse); // 1 × 10
+  });
+
+  test('CP-21 · actualizar la cantidad reemplaza el valor y recalcula el subtotal', () => {
+    carrito.actualizarCantidad('P1', 5);
+    expect(carrito.obtenerItems()[0].cantidad).toBe(5);
+    expect(carrito.subtotal()).toBe(137.5);
+  });
+
+  test('CP-22 · actualizar a la cantidad mínima 1 (borde)', () => {
+    carrito.actualizarCantidad('P1', 1);
+    expect(carrito.subtotal()).toBe(35.5);
+  });
+
+  test('CP-23 · eliminar un producto lo quita y recalcula el subtotal', () => {
+    carrito.eliminarProducto('P1');
+    expect(carrito.obtenerItems().map((i) => i.id)).toEqual(['P2']);
+    expect(carrito.subtotal()).toBe(10);
+  });
+
+  test('CP-24 · eliminar el único producto deja el carrito vacío (borde)', () => {
+    carrito.eliminarProducto('P1');
+    carrito.eliminarProducto('P2');
+    expect(carrito.obtenerItems()).toEqual([]);
+    expect(carrito.total()).toBe(0);
+  });
+
+  test('CP-25 · actualizar un id inexistente lanza "no encontrado"', () => {
+    expect(() => carrito.actualizarCantidad('NOPE', 2)).toThrow(/no encontrado/i);
+  });
+
+  test.each([0, -3, 2.5])('CP-26 · actualizar a cantidad inválida (%s) se rechaza y no cambia nada', (cantidad) => {
+    expect(() => carrito.actualizarCantidad('P1', cantidad)).toThrow(/cantidad/i);
+    expect(carrito.obtenerItems()[0].cantidad).toBe(2);
+  });
+
+  test('CP-27 · eliminar un id inexistente lanza "no encontrado"', () => {
+    expect(() => carrito.eliminarProducto('NOPE')).toThrow(/no encontrado/i);
+    expect(carrito.obtenerItems()).toHaveLength(2);
+  });
+});
