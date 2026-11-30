@@ -105,7 +105,7 @@ Decisiones principales: separación por responsabilidad (dominio, validación, d
 
 ## Integración continua
 
-`.github/workflows/ci.yml` se ejecuta en cada **push** y **pull_request** a `main`, con matriz Node 22.x y 24.x: `npm ci` y las pruebas. El estado se ve en la pestaña *Actions* y en el badge superior.
+`.github/workflows/ci.yml` se ejecuta en cada **push** y **pull_request** a `main`, con matriz Node 22.x y 24.x: `npm ci`, `npm test` y `npm run coverage` con **umbral del 95 %** (si la cobertura baja, el pipeline falla). Publica un resumen de cobertura en el job y el informe HTML como artefacto `cobertura-html`. El disparador `pull_request` se verificó con el PR #1 (rama `ci/cobertura-en-pipeline`).
 
 ## Convención de commits
 
