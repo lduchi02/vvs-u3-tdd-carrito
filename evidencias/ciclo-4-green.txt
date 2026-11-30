@@ -1,0 +1,51 @@
+=== Evidencia: Ciclo 4 (RF-04) · GREEN ===
+Fecha:   2026-11-29 20:31:37 -05
+Base:    17c2dff (test(red): ciclo 4 RF-04 — actualizar cantidad y eliminar productos (CP-21..CP-27) fallan)
+Cambios:  M src/carrito.js 
+Node.js: v24.22.1 | npm: 11.21.1 | Vitest: vitest/5.1.2
+Comando: npm run test
+=========================================
+
+> vvs-u3-tdd-carrito@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /workspace/vvs-u3/vvs-u3-tdd-carrito
+
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-01 · agrega un producto con id, nombre, precio y cantidad 2ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-02 · mantiene varios productos en orden de inserción 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-03 · agregar el mismo id acumula la cantidad en una sola línea 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-04 · acepta la cantidad mínima 1 (borde) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-05 · acepta precio 0 (borde: producto promocional) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-06 · rechaza cantidad no positiva o no entera (0) 1ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-07 · rechaza cantidad no positiva o no entera (-1) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-08 · rechaza cantidad no positiva o no entera (1.5) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-09 · obtenerItems devuelve una copia: modificarla no altera el carrito 0ms
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-10 · subtotal = Σ precio × cantidad (2 × 25.5 + 1 × 10 = 61) 0ms
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-11 · carrito vacío: subtotal 0 y total 0 (borde) 0ms
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-12 · 3 × 0.1 = 0.3 exacto, sin error de coma flotante (borde) 0ms
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-13 · 3 × 19.99 + 7 × 0.07 = 60.46 (acumulación de decimales) 0ms
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-14 · sin descuento, total = subtotal 0ms
+ ✓ tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-15 · descuento 10 % sobre 61 → total 54.9 0ms
+ ✓ tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-16 · descuento 0 % (borde inferior) → total = subtotal 0ms
+ ✓ tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-17 · descuento 100 % (borde superior) → total 0, nunca negativo 0ms
+ ✓ tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-18 · 99.99 con 33.33 % → 66.66 (redondeo a centavos) 0ms
+ ✓ tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-19 · rechaza descuento fuera de [0, 100] (-1) 0ms
+ ✓ tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-20 · rechaza descuento fuera de [0, 100] (100.01) 0ms
+ ✓ tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-21 · actualizar la cantidad reemplaza el valor y recalcula el subtotal 0ms
+ ✓ tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-22 · actualizar a la cantidad mínima 1 (borde) 0ms
+ ✓ tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-23 · eliminar un producto lo quita y recalcula el subtotal 0ms
+ ✓ tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-24 · eliminar el único producto deja el carrito vacío (borde) 0ms
+ ✓ tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-25 · actualizar un id inexistente lanza "no encontrado" 1ms
+ ✓ tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-26 · actualizar a cantidad inválida (0) se rechaza y no cambia nada 0ms
+ ✓ tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-26 · actualizar a cantidad inválida (-3) se rechaza y no cambia nada 0ms
+ ✓ tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-26 · actualizar a cantidad inválida (2.5) se rechaza y no cambia nada 0ms
+ ✓ tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-27 · eliminar un id inexistente lanza "no encontrado" 1ms
+
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  20:31:38
+   Duration  180ms (transform 50%, import 23%, tests 20%, worker 7%)
+
+
+Código de salida: 0

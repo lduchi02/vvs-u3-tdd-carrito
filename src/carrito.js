@@ -39,6 +39,24 @@ export class Carrito {
     return aImporte(descontar(this.#subtotalCentavos(), this.#descuento));
   }
 
+  actualizarCantidad(id, cantidad) {
+    const item = this.#items.get(id);
+    if (!item) {
+      throw new Error(`Producto no encontrado: ${id}`);
+    }
+    if (!esCantidadValida(cantidad)) {
+      throw new Error('La cantidad debe ser un entero mayor que 0');
+    }
+    item.cantidad = cantidad;
+  }
+
+  eliminarProducto(id) {
+    if (!this.#items.has(id)) {
+      throw new Error(`Producto no encontrado: ${id}`);
+    }
+    this.#items.delete(id);
+  }
+
   obtenerItems() {
     return [...this.#items.values()].map((item) => ({ ...item }));
   }
