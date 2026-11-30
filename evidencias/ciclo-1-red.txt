@@ -1,0 +1,136 @@
+=== Evidencia: Ciclo 1 (RF-01) · RED (esqueleto vacío) ===
+Fecha:   2026-11-29 20:29:56 -05
+Base:    fcd8bb5 (test(red): ciclo 1 RF-01 — pruebas de agregar productos (CP-01..CP-09) fallan: no existe Carrito)
+Cambios:  D src/.gitkeep ?? src/carrito.js 
+Node.js: v24.22.1 | npm: 11.21.1 | Vitest: vitest/5.1.2
+Comando: npm run test
+=========================================
+
+> vvs-u3-tdd-carrito@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /workspace/vvs-u3/vvs-u3-tdd-carrito
+
+ × tests/carrito.test.js > RF-01 · Agregar productos > CP-01 · agrega un producto con id, nombre, precio y cantidad 6ms
+   → carrito.agregarProducto is not a function
+ × tests/carrito.test.js > RF-01 · Agregar productos > CP-02 · mantiene varios productos en orden de inserción 1ms
+   → carrito.agregarProducto is not a function
+ × tests/carrito.test.js > RF-01 · Agregar productos > CP-03 · agregar el mismo id acumula la cantidad en una sola línea 1ms
+   → carrito.agregarProducto is not a function
+ × tests/carrito.test.js > RF-01 · Agregar productos > CP-04 · acepta la cantidad mínima 1 (borde) 1ms
+   → carrito.agregarProducto is not a function
+ × tests/carrito.test.js > RF-01 · Agregar productos > CP-05 · acepta precio 0 (borde: producto promocional) 0ms
+   → carrito.agregarProducto is not a function
+ × tests/carrito.test.js > RF-01 · Agregar productos > CP-06 · rechaza cantidad no positiva o no entera (0) 5ms
+   → expected [Function] to throw error matching /cantidad/i but got 'carrito.agregarProducto is not a func…'
+ × tests/carrito.test.js > RF-01 · Agregar productos > CP-07 · rechaza cantidad no positiva o no entera (-1) 1ms
+   → expected [Function] to throw error matching /cantidad/i but got 'carrito.agregarProducto is not a func…'
+ × tests/carrito.test.js > RF-01 · Agregar productos > CP-08 · rechaza cantidad no positiva o no entera (1.5) 1ms
+   → expected [Function] to throw error matching /cantidad/i but got 'carrito.agregarProducto is not a func…'
+ × tests/carrito.test.js > RF-01 · Agregar productos > CP-09 · obtenerItems devuelve una copia: modificarla no altera el carrito 0ms
+   → carrito.agregarProducto is not a function
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js > RF-01 · Agregar productos > CP-01 · agrega un producto con id, nombre, precio y cantidad
+TypeError: carrito.agregarProducto is not a function
+ ❯ tests/carrito.test.js:14:13
+     12| describe('RF-01 · Agregar productos', () => {
+     13|   test('CP-01 · agrega un producto con id, nombre, precio y cantidad',…
+     14|     carrito.agregarProducto(teclado);
+       |             ^
+     15|     expect(carrito.obtenerItems()).toEqual([teclado]);
+     16|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/carrito.test.js > RF-01 · Agregar productos > CP-02 · mantiene varios productos en orden de inserción
+TypeError: carrito.agregarProducto is not a function
+ ❯ tests/carrito.test.js:19:13
+     17|
+     18|   test('CP-02 · mantiene varios productos en orden de inserción', () =…
+     19|     carrito.agregarProducto(teclado);
+       |             ^
+     20|     carrito.agregarProducto(mouse);
+     21|     expect(carrito.obtenerItems().map((i) => i.id)).toEqual(['P1', 'P2…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/carrito.test.js > RF-01 · Agregar productos > CP-03 · agregar el mismo id acumula la cantidad en una sola línea
+TypeError: carrito.agregarProducto is not a function
+ ❯ tests/carrito.test.js:25:13
+     23|
+     24|   test('CP-03 · agregar el mismo id acumula la cantidad en una sola lí…
+     25|     carrito.agregarProducto(teclado);
+       |             ^
+     26|     carrito.agregarProducto({ ...teclado, cantidad: 3 });
+     27|     expect(carrito.obtenerItems()).toEqual([{ ...teclado, cantidad: 5 …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/carrito.test.js > RF-01 · Agregar productos > CP-04 · acepta la cantidad mínima 1 (borde)
+TypeError: carrito.agregarProducto is not a function
+ ❯ tests/carrito.test.js:31:13
+     29|
+     30|   test('CP-04 · acepta la cantidad mínima 1 (borde)', () => {
+     31|     carrito.agregarProducto({ ...teclado, cantidad: 1 });
+       |             ^
+     32|     expect(carrito.obtenerItems()[0].cantidad).toBe(1);
+     33|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/carrito.test.js > RF-01 · Agregar productos > CP-05 · acepta precio 0 (borde: producto promocional)
+TypeError: carrito.agregarProducto is not a function
+ ❯ tests/carrito.test.js:36:13
+     34|
+     35|   test('CP-05 · acepta precio 0 (borde: producto promocional)', () => {
+     36|     carrito.agregarProducto({ ...teclado, precio: 0 });
+       |             ^
+     37|     expect(carrito.obtenerItems()[0].precio).toBe(0);
+     38|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/carrito.test.js > RF-01 · Agregar productos > CP-06 · rechaza cantidad no positiva o no entera (0)
+ FAIL  tests/carrito.test.js > RF-01 · Agregar productos > CP-07 · rechaza cantidad no positiva o no entera (-1)
+ FAIL  tests/carrito.test.js > RF-01 · Agregar productos > CP-08 · rechaza cantidad no positiva o no entera (1.5)
+AssertionError: expected [Function] to throw error matching /cantidad/i but got 'carrito.agregarProducto is not a func…'
+
+- Expected:
+/cantidad/i
+
++ Received:
+"carrito.agregarProducto is not a function"
+
+ ❯ tests/carrito.test.js:45:69
+     43|     ['CP-08', 1.5],
+     44|   ])('%s · rechaza cantidad no positiva o no entera (%s)', (_id, canti…
+     45|     expect(() => carrito.agregarProducto({ ...teclado, cantidad })).to…
+       |                                                                     ^
+     46|   });
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/carrito.test.js > RF-01 · Agregar productos > CP-09 · obtenerItems devuelve una copia: modificarla no altera el carrito
+TypeError: carrito.agregarProducto is not a function
+ ❯ tests/carrito.test.js:49:13
+     47|
+     48|   test('CP-09 · obtenerItems devuelve una copia: modificarla no altera…
+     49|     carrito.agregarProducto(teclado);
+       |             ^
+     50|     const items = carrito.obtenerItems();
+     51|     items[0].cantidad = 99;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed (9)
+   Start at  20:29:57
+   Duration  165ms (transform 39%, tests 33%, import 21%, worker 6%)
+
+
+Código de salida: 1

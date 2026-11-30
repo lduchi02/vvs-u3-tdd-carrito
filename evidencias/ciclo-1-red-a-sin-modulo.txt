@@ -1,0 +1,38 @@
+=== Evidencia: Ciclo 1 (RF-01) · RED ===
+Fecha:   2026-11-29 20:29:44 -05
+Base:    bd343d4 (chore(fase-a): proyecto Node.js + Vitest, estructura src/tests/.github/workflows y matriz de 36 casos)
+Cambios:  D tests/.gitkeep ?? tests/carrito.test.js 
+Node.js: v24.22.1 | npm: 11.21.1 | Vitest: vitest/5.1.2
+Comando: npm run test
+=========================================
+
+> vvs-u3-tdd-carrito@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /workspace/vvs-u3/vvs-u3-tdd-carrito
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js [ tests/carrito.test.js ]
+Error: Cannot find module '../src/carrito.js' imported from /workspace/vvs-u3/vvs-u3-tdd-carrito/tests/carrito.test.js
+ ❯ tests/carrito.test.js:2:1
+      1| import { describe, test, expect, beforeEach } from 'vitest';
+      2| import { Carrito } from '../src/carrito.js';
+       | ^
+      3|
+      4| const teclado = { id: 'P1', nombre: 'Teclado', precio: 25.5, cantidad:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  20:29:45
+   Duration  155ms (worker 96%, environment 4%)
+
+
+Código de salida: 1
