@@ -1,0 +1,31 @@
+=== Evidencia: Ciclo 1 (RF-01) · REFACTOR ===
+Fecha:   2026-11-29 20:30:11 -05
+Base:    9baae08 (feat(green): ciclo 1 RF-01 — código mínimo para agregar y listar productos (9/9 en verde))
+Cambios:  M src/carrito.js ?? src/validaciones.js 
+Node.js: v24.22.1 | npm: 11.21.1 | Vitest: vitest/5.1.2
+Comando: npm run test
+=========================================
+
+> vvs-u3-tdd-carrito@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /workspace/vvs-u3/vvs-u3-tdd-carrito
+
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-01 · agrega un producto con id, nombre, precio y cantidad 2ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-02 · mantiene varios productos en orden de inserción 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-03 · agregar el mismo id acumula la cantidad en una sola línea 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-04 · acepta la cantidad mínima 1 (borde) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-05 · acepta precio 0 (borde: producto promocional) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-06 · rechaza cantidad no positiva o no entera (0) 1ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-07 · rechaza cantidad no positiva o no entera (-1) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-08 · rechaza cantidad no positiva o no entera (1.5) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-09 · obtenerItems devuelve una copia: modificarla no altera el carrito 0ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  20:30:12
+   Duration  160ms (transform 54%, import 26%, tests 13%, worker 7%)
+
+
+Código de salida: 0
