@@ -1,0 +1,51 @@
+# Fase C · Análisis de cobertura y de ramas sin verificar
+
+## 1. Cobertura inicial (tras los 5 ciclos TDD, antes de ampliar casos negativos)
+
+Comando: `npm run coverage` (Vitest 5 + `@vitest/coverage-v8`). Evidencia: `evidencias/cobertura-inicial.txt`.
+
+| Métrica | Resultado |
+|---|---|
+| Sentencias | 100 % (53/53) |
+| Ramas | 100 % (22/22) |
+| Funciones | 100 % (20/20) |
+| Líneas | 100 % (46/46) |
+
+Que el TDD estricto produzca 100 % de entrada es esperable: ninguna línea se escribió sin una prueba que la exigiera (Beck, 2003). **Pero el informe de ramas de v8 no mostraba ninguna rama "roja" que analizar, lo que en sí mismo es un hallazgo**: v8 cuenta como rama cada `if`, `?:` y bloque, pero **no cada condición atómica** dentro de una expresión `a && b && c`. Por ejemplo, en
+
+```js
+export const esPrecioValido = (precio) => typeof precio === 'number' && Number.isFinite(precio) && precio >= 0;
+```
+
+basta una prueba con precio negativo y otra válida para que la línea y la "rama" figuren cubiertas, aunque nunca se haya evaluado el caso `typeof precio !== 'number'` ni `Number.isFinite(precio) === false`.
+
+## 2. Ramas/condiciones no verificadas: análisis con mutantes
+
+Para hacer visibles esas condiciones se aplicó un análisis de mutación manual reproducible (`npm run mutantes`, `scripts/mutantes.js`): se introduce un defecto pequeño, se ejecuta la suite y se observa si alguna prueba lo detecta. Evidencia: `evidencias/mutantes-inicial.txt`.
+
+| Mutante | Cambio | Resultado | Diagnóstico | Caso que falta |
+|---|---|---|---|---|
+| M1 | quitar `Number.isFinite(precio)` | **Sobrevive** | `NaN` e `Infinity` como precio no se prueban | CP-29 (`NaN`, `Infinity`) |
+| M2 | quitar `typeof precio === 'number'` | **Sobrevive** | precio texto (`'10'`) no se prueba | CP-29 (`'10'`) |
+| M3 | quitar `typeof porcentaje === 'number'` | **Sobrevive** | con el mutante `'10'` se aceptaría y `100 - '10'` = 90 funcionaría "por casualidad" (coerción de JS) | CP-31 (`'10'`, `NaN`) |
+| M4 | `<= 100` → `< 100` | Muerto | CP-17 (borde 100 %) lo detecta | — |
+| M5 | `typeof valor === 'string'` → `valor != null` | **Sobrevive** | id/nombre no textuales (`123`) no se prueban; con el mutante lanzarían un `TypeError` genérico en vez de `ID_INVALIDO` | CP-32b, CP-33b (id/nombre numéricos) |
+| M6 | `Number.isInteger` → `typeof number` | Muerto | CP-08 y CP-26 (1.5 / 2.5) lo detectan | — |
+| M7 | quitar la comparación de precio en conflicto | Muerto | CP-34 lo detecta | — |
+| M8 | quitar `Math.max(0, …)` en `descontar` | **Sobrevive** | **mutante equivalente desde la API pública**: `aplicarDescuento` nunca deja pasar > 100 %, así que el `Math.max` es defensa en profundidad no alcanzable vía `Carrito` | prueba unitaria directa de `dinero.descontar` (CP-37) |
+
+Puntuación de mutación inicial: **3/8 (38 %) con 100 % de cobertura de líneas y ramas.**
+
+## 3. Decisión y casos negativos añadidos
+
+Se priorizaron los supervivientes por riesgo (datos que llegan de formularios o JSON como texto: M2, M3, M5 > valores no finitos: M1 > defensa interna: M8) y se añadieron:
+
+| ID | Caso | Mata a |
+|---|---|---|
+| CP-29 | precio `'10'`, `NaN`, `Infinity`, `-Infinity`, `null` → `PRECIO_INVALIDO` | M1, M2 |
+| CP-31 | descuento `'10'`, `NaN`, `Infinity`, `undefined` → `DESCUENTO_INVALIDO` | M3 |
+| CP-32b / CP-33b | id `123` / nombre `null` → `ID_INVALIDO` / `NOMBRE_INVALIDO` | M5 |
+| CP-37 | `descontar(1000, 150)` → 0 (unidad de `dinero.js`) | M8 |
+| CP-38..CP-41 | pruebas unitarias de `dinero.js` y `validaciones.js` (cantidades `'2'`, `null`, `Infinity`; mensajes de `exigir`) | refuerzo |
+
+Resultado final esperado y verificado en `evidencias/cobertura-final.txt` y `evidencias/mutantes-final.txt`.

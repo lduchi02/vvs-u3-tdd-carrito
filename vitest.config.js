@@ -5,6 +5,11 @@ export default defineConfig({
     include: ['tests/**/*.test.js'],
     environment: 'node',
     reporters: ['verbose'],
-    passWithNoTests: true, // Fase A: aún no hay pruebas
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.js'],
+      reporter: ['text', 'html', 'json-summary', 'lcov'],
+      reportsDirectory: 'coverage',
+    },
   },
 });

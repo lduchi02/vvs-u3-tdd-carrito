@@ -1,0 +1,24 @@
+=== Evidencia: Fase C · análisis de mutación ANTES de ampliar casos negativos ===
+Fecha:   2026-11-29 20:33:40 -05
+Base:    6a83dd4 (refactor: ciclo 5 — validación declarativa centralizada (exigir + tabla REGLAS) y punto de entrada src/index.js, sin cambiar comportamiento (38/38))
+Cambios: 
+Node.js: v24.22.1 | npm: 11.21.1 | Vitest: vitest/5.1.2
+Comando: npm run mutantes
+=========================================
+
+> vvs-u3-tdd-carrito@1.0.0 mutantes
+> node scripts/mutantes.js
+
+Mutante | Resultado  | Descripción
+M1      | SOBREVIVE  | precio: se elimina Number.isFinite(precio)
+M2      | SOBREVIVE  | precio: se elimina typeof precio === "number"
+M3      | SOBREVIVE  | descuento: se elimina typeof porcentaje === "number"
+M4      | MUERTO     | descuento: <= 100 pasa a < 100 (1 pruebas fallan)
+M5      | SOBREVIVE  | texto: se elimina typeof valor === "string"
+M6      | MUERTO     | cantidad: Number.isInteger pasa a typeof number (2 pruebas fallan)
+M7      | MUERTO     | conflicto: se elimina la comparación de precio (1 pruebas fallan)
+M8      | SOBREVIVE  | descontar: se elimina Math.max(0, …)
+
+Puntuación de mutación: 3/8 mutantes muertos (38 %)
+
+Código de salida: 0
