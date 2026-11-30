@@ -1,4 +1,5 @@
 import { esCantidadValida } from './validaciones.js';
+import { aCentavos, aImporte } from './dinero.js';
 
 export class Carrito {
   // Campo privado: el estado solo cambia a través de la API pública (encapsulación).
@@ -15,9 +16,15 @@ export class Carrito {
   }
 
   subtotal() {
-    let suma = 0;
-    for (const item of this.#items.values()) suma += item.precio * item.cantidad;
-    return Math.round(suma * 100) / 100;
+    return aImporte(this.#subtotalCentavos());
+  }
+
+  #subtotalCentavos() {
+    let centavos = 0;
+    for (const { precio, cantidad } of this.#items.values()) {
+      centavos += aCentavos(precio) * cantidad;
+    }
+    return centavos;
   }
 
   total() {
