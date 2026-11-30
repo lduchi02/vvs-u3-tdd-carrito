@@ -1,0 +1,11 @@
+# Dependencias y artefactos generados (no se versionan)
+node_modules/
+coverage/
+# Secretos y configuración local
+.env
+.env.*
+*.pem
+*.key
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
