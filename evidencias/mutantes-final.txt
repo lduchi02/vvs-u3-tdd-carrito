@@ -1,7 +1,7 @@
-=== Evidencia: Fase C · análisis de mutación DESPUÉS de ampliar casos negativos ===
-Fecha:   2026-11-29 20:34:30 -05
-Base:    d50d5ab (test(fase-c): cobertura v8 configurada (npm run coverage) y análisis de ramas/condiciones con 8 mutantes: 100 % de ramas pero solo 3/8 mutantes muertos)
-Cambios:  M tests/carrito.test.js ?? tests/unidades.test.js 
+=== Evidencia: Fase C · análisis de mutación final (tras refactor) ===
+Fecha:   2026-11-29 20:35:03 -05
+Base:    54fb94a (test(fase-c): +23 pruebas negativas y unitarias (precio/descuento no numéricos, id/nombre no textuales, dinero/validaciones); 61 pruebas, mutantes 3/8 → 7/8)
+Cambios:  M src/carrito.js  M src/validaciones.js 
 Node.js: v24.22.1 | npm: 11.21.1 | Vitest: vitest/5.1.2
 Comando: npm run mutantes
 =========================================
@@ -10,8 +10,8 @@ Comando: npm run mutantes
 > node scripts/mutantes.js
 
 Mutante | Resultado  | Descripción
-M1      | MUERTO     | precio: se elimina Number.isFinite(precio) (2 pruebas fallan)
-M2      | SOBREVIVE  | precio: se elimina typeof precio === "number"
+M1      | MUERTO     | precio: Number.isFinite(precio) pasa a typeof number (2 pruebas fallan)
+M2      | MUERTO     | precio: >= 0 pasa a > 0 (2 pruebas fallan)
 M3      | MUERTO     | descuento: se elimina typeof porcentaje === "number" (2 pruebas fallan)
 M4      | MUERTO     | descuento: <= 100 pasa a < 100 (2 pruebas fallan)
 M5      | MUERTO     | texto: se elimina typeof valor === "string" (2 pruebas fallan)
@@ -19,6 +19,6 @@ M6      | MUERTO     | cantidad: Number.isInteger pasa a typeof number (4 prueba
 M7      | MUERTO     | conflicto: se elimina la comparación de precio (1 pruebas fallan)
 M8      | MUERTO     | descontar: se elimina Math.max(0, …) (1 pruebas fallan)
 
-Puntuación de mutación: 7/8 mutantes muertos (88 %)
+Puntuación de mutación: 8/8 mutantes muertos (100 %)
 
 Código de salida: 0

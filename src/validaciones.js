@@ -5,7 +5,8 @@ import { ErrorCarrito, mostrar } from './errores.js';
  * Cada regla es un predicado puro; `exigir` las convierte en errores claros.
  */
 export const esTextoNoVacio = (valor) => typeof valor === 'string' && valor.trim() !== '';
-export const esPrecioValido = (precio) => typeof precio === 'number' && Number.isFinite(precio) && precio >= 0;
+// Number.isFinite no aplica coerción ('10' → false), por eso no hace falta typeof (mutante M2 equivalente).
+export const esPrecioValido = (precio) => Number.isFinite(precio) && precio >= 0;
 export const esCantidadValida = (cantidad) => Number.isInteger(cantidad) && cantidad > 0;
 export const esDescuentoValido = (porcentaje) =>
   typeof porcentaje === 'number' && porcentaje >= 0 && porcentaje <= 100;

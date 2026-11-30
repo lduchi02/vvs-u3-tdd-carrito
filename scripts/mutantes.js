@@ -9,8 +9,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 
 const MUTANTES = [
-  { id: 'M1', archivo: 'src/validaciones.js', desc: 'precio: se elimina Number.isFinite(precio)', de: ' && Number.isFinite(precio)', a: '' },
-  { id: 'M2', archivo: 'src/validaciones.js', desc: 'precio: se elimina typeof precio === "number"', de: "typeof precio === 'number' && ", a: '' },
+  { id: 'M1', archivo: 'src/validaciones.js', desc: 'precio: Number.isFinite(precio) pasa a typeof number', de: 'Number.isFinite(precio)', a: "typeof precio === 'number'" },
+  // M2 original (quitar typeof precio) resultó EQUIVALENTE y se eliminó del código en el refactor de la Fase C.
+  { id: 'M2', archivo: 'src/validaciones.js', desc: 'precio: >= 0 pasa a > 0', de: 'precio >= 0', a: 'precio > 0' },
   { id: 'M3', archivo: 'src/validaciones.js', desc: 'descuento: se elimina typeof porcentaje === "number"', de: "typeof porcentaje === 'number' && ", a: '' },
   { id: 'M4', archivo: 'src/validaciones.js', desc: 'descuento: <= 100 pasa a < 100', de: 'porcentaje <= 100', a: 'porcentaje < 100' },
   { id: 'M5', archivo: 'src/validaciones.js', desc: 'texto: se elimina typeof valor === "string"', de: "typeof valor === 'string' && ", a: "valor != null && " },

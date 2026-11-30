@@ -1,0 +1,95 @@
+=== Evidencia: Fase C · REFACTOR de esPrecioValido y #subtotalCentavos con todo en verde ===
+Fecha:   2026-11-29 20:35:02 -05
+Base:    54fb94a (test(fase-c): +23 pruebas negativas y unitarias (precio/descuento no numéricos, id/nombre no textuales, dinero/validaciones); 61 pruebas, mutantes 3/8 → 7/8)
+Cambios:  M src/carrito.js  M src/validaciones.js 
+Node.js: v24.22.1 | npm: 11.21.1 | Vitest: vitest/5.1.2
+Comando: npm run coverage
+=========================================
+
+> vvs-u3-tdd-carrito@1.0.0 coverage
+> vitest run --coverage
+
+
+ RUN  v5.1.2 /workspace/vvs-u3/vvs-u3-tdd-carrito
+      Coverage enabled with v8
+
+ ✓ tests/unidades.test.js > dinero.js · aritmética en centavos > CP-37 · descontar nunca devuelve negativos aunque el porcentaje supere 100 (defensa en profundidad) 2ms
+ ✓ tests/unidades.test.js > dinero.js · aritmética en centavos > CP-38 · aCentavos/aImporte convierten sin error de coma flotante 0ms
+ ✓ tests/unidades.test.js > validaciones.js · predicados y exigir() > CP-39 · [Function esPrecioValido] acepta válidos y rechaza inválidos 0ms
+ ✓ tests/unidades.test.js > validaciones.js · predicados y exigir() > CP-39 · [Function esCantidadValida] acepta válidos y rechaza inválidos 0ms
+ ✓ tests/unidades.test.js > validaciones.js · predicados y exigir() > CP-39 · [Function esDescuentoValido] acepta válidos y rechaza inválidos 0ms
+ ✓ tests/unidades.test.js > validaciones.js · predicados y exigir() > CP-39 · [Function esTextoNoVacio] acepta válidos y rechaza inválidos 0ms
+ ✓ tests/unidades.test.js > validaciones.js · predicados y exigir() > CP-40 · exigir devuelve el valor válido y lanza ErrorCarrito con mensaje claro si no 1ms
+ ✓ tests/unidades.test.js > validaciones.js · predicados y exigir() > CP-41 · el punto de entrada src/index.js expone la API pública 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-01 · agrega un producto con id, nombre, precio y cantidad 3ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-02 · mantiene varios productos en orden de inserción 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-03 · agregar el mismo id acumula la cantidad en una sola línea 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-04 · acepta la cantidad mínima 1 (borde) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-05 · acepta precio 0 (borde: producto promocional) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-06 · rechaza cantidad no positiva o no entera (0) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-07 · rechaza cantidad no positiva o no entera (-1) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-08 · rechaza cantidad no positiva o no entera (1.5) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-09 · obtenerItems devuelve una copia: modificarla no altera el carrito 0ms
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-10 · subtotal = Σ precio × cantidad (2 × 25.5 + 1 × 10 = 61) 0ms
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-11 · carrito vacío: subtotal 0 y total 0 (borde) 0ms
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-12 · 3 × 0.1 = 0.3 exacto, sin error de coma flotante (borde) 0ms
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-13 · 3 × 19.99 + 7 × 0.07 = 60.46 (acumulación de decimales) 0ms
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-14 · sin descuento, total = subtotal 0ms
+ ✓ tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-15 · descuento 10 % sobre 61 → total 54.9 0ms
+ ✓ tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-16 · descuento 0 % (borde inferior) → total = subtotal 0ms
+ ✓ tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-17 · descuento 100 % (borde superior) → total 0, nunca negativo 0ms
+ ✓ tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-18 · 99.99 con 33.33 % → 66.66 (redondeo a centavos) 0ms
+ ✓ tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-19 · rechaza descuento fuera de [0, 100] (-1) 0ms
+ ✓ tests/carrito.test.js > RF-03 · Descuento de 0 a 100 % sin totales negativos > CP-20 · rechaza descuento fuera de [0, 100] (100.01) 0ms
+ ✓ tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-21 · actualizar la cantidad reemplaza el valor y recalcula el subtotal 0ms
+ ✓ tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-22 · actualizar a la cantidad mínima 1 (borde) 0ms
+ ✓ tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-23 · eliminar un producto lo quita y recalcula el subtotal 0ms
+ ✓ tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-24 · eliminar el único producto deja el carrito vacío (borde) 0ms
+ ✓ tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-25 · actualizar un id inexistente lanza "no encontrado" 0ms
+ ✓ tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-26 · actualizar a cantidad inválida (0) se rechaza y no cambia nada 0ms
+ ✓ tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-26 · actualizar a cantidad inválida (-3) se rechaza y no cambia nada 0ms
+ ✓ tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-26 · actualizar a cantidad inválida (2.5) se rechaza y no cambia nada 0ms
+ ✓ tests/carrito.test.js > RF-04 · Actualizar cantidades y eliminar productos > CP-27 · eliminar un id inexistente lanza "no encontrado" 1ms
+ ✓ tests/carrito.test.js > RF-05 · Rechazo de datos inválidos con errores claros > CP-28 · precio negativo (-0.01) → PRECIO_INVALIDO con mensaje que muestra el valor 0ms
+ ✓ tests/carrito.test.js > RF-05 · Rechazo de datos inválidos con errores claros > CP-30 · cantidad como texto ("2") → CANTIDAD_INVALIDA 0ms
+ ✓ tests/carrito.test.js > RF-05 · Rechazo de datos inválidos con errores claros > CP-32 · id vacío ("") → ID_INVALIDO 0ms
+ ✓ tests/carrito.test.js > RF-05 · Rechazo de datos inválidos con errores claros > CP-32 · id vacío ("   ") → ID_INVALIDO 0ms
+ ✓ tests/carrito.test.js > RF-05 · Rechazo de datos inválidos con errores claros > CP-33 · nombre vacío ("") → NOMBRE_INVALIDO 0ms
+ ✓ tests/carrito.test.js > RF-05 · Rechazo de datos inválidos con errores claros > CP-33 · nombre vacío ("   ") → NOMBRE_INVALIDO 0ms
+ ✓ tests/carrito.test.js > RF-05 · Rechazo de datos inválidos con errores claros > CP-34 · mismo id con distinto precio → PRODUCTO_CONFLICTO 0ms
+ ✓ tests/carrito.test.js > RF-05 · Rechazo de datos inválidos con errores claros > CP-35 · una operación rechazada no modifica el estado (atomicidad) 0ms
+ ✓ tests/carrito.test.js > RF-05 · Rechazo de datos inválidos con errores claros > CP-36 · el error expone name, codigo, campo y un mensaje legible 0ms
+ ✓ tests/carrito.test.js > Fase C · Casos negativos ampliados (derivados del análisis de mutantes) > CP-29 · precio no numérico o no finito (10) → PRECIO_INVALIDO 0ms
+ ✓ tests/carrito.test.js > Fase C · Casos negativos ampliados (derivados del análisis de mutantes) > CP-29 · precio no numérico o no finito (NaN) → PRECIO_INVALIDO 0ms
+ ✓ tests/carrito.test.js > Fase C · Casos negativos ampliados (derivados del análisis de mutantes) > CP-29 · precio no numérico o no finito (Infinity) → PRECIO_INVALIDO 1ms
+ ✓ tests/carrito.test.js > Fase C · Casos negativos ampliados (derivados del análisis de mutantes) > CP-29 · precio no numérico o no finito (-Infinity) → PRECIO_INVALIDO 0ms
+ ✓ tests/carrito.test.js > Fase C · Casos negativos ampliados (derivados del análisis de mutantes) > CP-29 · precio no numérico o no finito (null) → PRECIO_INVALIDO 0ms
+ ✓ tests/carrito.test.js > Fase C · Casos negativos ampliados (derivados del análisis de mutantes) > CP-31 · descuento no numérico (10) → DESCUENTO_INVALIDO 0ms
+ ✓ tests/carrito.test.js > Fase C · Casos negativos ampliados (derivados del análisis de mutantes) > CP-31 · descuento no numérico (NaN) → DESCUENTO_INVALIDO 0ms
+ ✓ tests/carrito.test.js > Fase C · Casos negativos ampliados (derivados del análisis de mutantes) > CP-31 · descuento no numérico (Infinity) → DESCUENTO_INVALIDO 0ms
+ ✓ tests/carrito.test.js > Fase C · Casos negativos ampliados (derivados del análisis de mutantes) > CP-31 · descuento no numérico (undefined) → DESCUENTO_INVALIDO 0ms
+ ✓ tests/carrito.test.js > Fase C · Casos negativos ampliados (derivados del análisis de mutantes) > CP-32b · id numérico (123) → ID_INVALIDO, no un TypeError genérico 0ms
+ ✓ tests/carrito.test.js > Fase C · Casos negativos ampliados (derivados del análisis de mutantes) > CP-33b · nombre null → NOMBRE_INVALIDO 0ms
+ ✓ tests/carrito.test.js > Fase C · Casos negativos ampliados (derivados del análisis de mutantes) > CP-30b · cantidad inválida (2) también al actualizar → CANTIDAD_INVALIDA 0ms
+ ✓ tests/carrito.test.js > Fase C · Casos negativos ampliados (derivados del análisis de mutantes) > CP-30b · cantidad inválida (null) también al actualizar → CANTIDAD_INVALIDA 0ms
+ ✓ tests/carrito.test.js > Fase C · Casos negativos ampliados (derivados del análisis de mutantes) > CP-30b · cantidad inválida (Infinity) también al actualizar → CANTIDAD_INVALIDA 0ms
+ ✓ tests/carrito.test.js > Fase C · Casos negativos ampliados (derivados del análisis de mutantes) > CP-27b · eliminar dos veces el mismo producto falla la segunda vez 0ms
+
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+   Start at  20:35:03
+   Duration  222ms (transform 41%, worker 24%, import 21%, tests 14%)
+
+ % Coverage report from v8
+No files with missing coverage.
+4 files fully covered.
+1 empty file skipped.
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 52/52 )
+Branches     : 100% ( 21/21 )
+Functions    : 100% ( 22/22 )
+Lines        : 100% ( 44/44 )
+================================================================================
+
+Código de salida: 0

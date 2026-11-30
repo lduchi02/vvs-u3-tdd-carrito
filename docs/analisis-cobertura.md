@@ -57,3 +57,19 @@ Evidencias: `evidencias/cobertura-final.txt`, `evidencias/mutantes-final.txt`.
 - Cobertura v8: sigue en **100 %** en las cuatro métricas (no podía subir: ya estaba al máximo). La mejora no se ve en la cobertura sino en la **puntuación de mutación: de 3/8 (38 %) a 7/8 (88 %)**.
 - **M2 sigue vivo y es un mutante equivalente**: `Number.isFinite` no aplica coerción (`Number.isFinite('10') === false`), por lo que `typeof precio === 'number'` es redundante. Ninguna prueba puede matarlo porque el comportamiento observable es idéntico.
 - Decisión: en lugar de escribir una prueba imposible, se **refactoriza `esPrecioValido`** eliminando la condición redundante (todas las pruebas en verde antes y después; `evidencias/refactor-fase-c.txt`). El mutante M2 se sustituye por uno no equivalente (`precio >= 0` → `precio > 0`), que CP-05 mata.
+
+## 5. Refactor con todo en verde y estado final
+
+Refactor (`evidencias/refactor-fase-c.txt`): `esPrecioValido` sin la condición redundante y `#subtotalCentavos` reescrito con `reduce` sobre un auxiliar `#lineas()` reutilizado por `obtenerItems()`. 61/61 pruebas en verde antes y después.
+
+| Métrica final | Valor |
+|---|---|
+| Pruebas | 61 (2 archivos) |
+| Sentencias / Ramas / Funciones / Líneas | 100 % / 100 % / 100 % / 100 % |
+| Mutantes muertos | 8/8 (100 %) — `evidencias/mutantes-final.txt` |
+
+## 6. Limitaciones que persisten
+
+- La cobertura v8 no mide cobertura de condiciones/MC-DC; el análisis de mutantes es manual (8 mutantes elegidos por el autor), no exhaustivo como el de una herramienta tipo Stryker.
+- Las pruebas son unitarias sobre un módulo en memoria: no cubren persistencia, concurrencia ni integración con una interfaz o API.
+- El 100 % es una consecuencia del TDD, no un objetivo: se fijará un umbral en CI para evitar regresiones, no para perseguir el número.

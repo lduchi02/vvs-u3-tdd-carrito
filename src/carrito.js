@@ -27,11 +27,11 @@ export class Carrito {
   }
 
   #subtotalCentavos() {
-    let centavos = 0;
-    for (const { precio, cantidad } of this.#items.values()) {
-      centavos += aCentavos(precio) * cantidad;
-    }
-    return centavos;
+    return this.#lineas().reduce((suma, { precio, cantidad }) => suma + aCentavos(precio) * cantidad, 0);
+  }
+
+  #lineas() {
+    return [...this.#items.values()];
   }
 
   aplicarDescuento(porcentaje) {
@@ -62,6 +62,6 @@ export class Carrito {
   }
 
   obtenerItems() {
-    return [...this.#items.values()].map((item) => ({ ...item }));
+    return this.#lineas().map((item) => ({ ...item }));
   }
 }
