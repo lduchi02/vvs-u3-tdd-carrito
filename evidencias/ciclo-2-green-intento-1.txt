@@ -1,0 +1,59 @@
+=== Evidencia: Ciclo 2 (RF-02) · GREEN intento 1 (suma ingenua en coma flotante) ===
+Fecha:   2026-11-29 20:30:25 -05
+Base:    b6442eb (test(red): ciclo 2 RF-02 — subtotal y total (CP-10..CP-14) fallan: métodos inexistentes)
+Cambios:  M src/carrito.js 
+Node.js: v24.22.1 | npm: 11.21.1 | Vitest: vitest/5.1.2
+Comando: npm run test
+=========================================
+
+> vvs-u3-tdd-carrito@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /workspace/vvs-u3/vvs-u3-tdd-carrito
+
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-01 · agrega un producto con id, nombre, precio y cantidad 3ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-02 · mantiene varios productos en orden de inserción 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-03 · agregar el mismo id acumula la cantidad en una sola línea 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-04 · acepta la cantidad mínima 1 (borde) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-05 · acepta precio 0 (borde: producto promocional) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-06 · rechaza cantidad no positiva o no entera (0) 1ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-07 · rechaza cantidad no positiva o no entera (-1) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-08 · rechaza cantidad no positiva o no entera (1.5) 0ms
+ ✓ tests/carrito.test.js > RF-01 · Agregar productos > CP-09 · obtenerItems devuelve una copia: modificarla no altera el carrito 0ms
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-10 · subtotal = Σ precio × cantidad (2 × 25.5 + 1 × 10 = 61) 0ms
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-11 · carrito vacío: subtotal 0 y total 0 (borde) 0ms
+ × tests/carrito.test.js > RF-02 · Subtotal y total > CP-12 · 3 × 0.1 = 0.3 exacto, sin error de coma flotante (borde) 6ms
+   → expected 0.30000000000000004 to be 0.3 // Object.is equality
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-13 · 3 × 19.99 + 7 × 0.07 = 60.46 (acumulación de decimales) 0ms
+ ✓ tests/carrito.test.js > RF-02 · Subtotal y total > CP-14 · sin descuento, total = subtotal 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js > RF-02 · Subtotal y total > CP-12 · 3 × 0.1 = 0.3 exacto, sin error de coma flotante (borde)
+AssertionError: expected 0.30000000000000004 to be 0.3 // Object.is equality
+
+- Expected
++ Received
+
+- 0.3
++ 0.30000000000000004
+
+ ❯ tests/carrito.test.js:71:32
+     69|   test('CP-12 · 3 × 0.1 = 0.3 exacto, sin error de coma flotante (bord…
+     70|     carrito.agregarProducto({ id: 'C', nombre: 'Caramelo', precio: 0.1…
+     71|     expect(carrito.subtotal()).toBe(0.3);
+       |                                ^
+     72|   });
+     73|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  20:30:26
+   Duration  164ms (transform 45%, tests 27%, import 22%, worker 6%)
+
+
+Código de salida: 1

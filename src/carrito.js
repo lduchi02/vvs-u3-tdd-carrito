@@ -14,6 +14,16 @@ export class Carrito {
     this.#items.set(producto.id, { ...producto, cantidad });
   }
 
+  subtotal() {
+    let suma = 0;
+    for (const item of this.#items.values()) suma += item.precio * item.cantidad;
+    return Math.round(suma * 100) / 100;
+  }
+
+  total() {
+    return this.subtotal();
+  }
+
   obtenerItems() {
     return [...this.#items.values()].map((item) => ({ ...item }));
   }
